@@ -156,7 +156,7 @@
 			.replace(/[^a-z0-9]/g, "");
 	};
 
-	const getAutoMatched_originalLink = async () => {
+	const getAutoMatched_contentChunkId = async () => {
 		if (!comp._state.ddbiScenes.every(scene => scene._json)) return null;
 
 		const searchCcid = getUrlContentChunkId(canvas.scene.firstLevel.background.src);
@@ -190,7 +190,7 @@
 		.vee.onn("click", async () => {
 			if (!comp._state.ddbiScenes.length) return ui.notifications.warn(`Please fetch some scenes first!`);
 
-			const matched = (await getAutoMatched_originalLink()) ??
+			const matched = (await getAutoMatched_contentChunkId()) ??
 				// TODO(Future) add more matching methods?
 				null;
 
