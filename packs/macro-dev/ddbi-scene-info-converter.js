@@ -12,7 +12,7 @@
  * TODO: better method for GM vs player image sizing (see e.g. `rescale-walls-linked-scene.js`)
  */
 (async () => {
-	if (!canvas.scene) return ui.notifications.warning(`Please activate a scene first!`);
+	if (!canvas.scene) return ui.notifications.warn(`Please activate a scene first!`);
 
 	// TODO(Future) guess a distance, e.g.
 	//   - get bounding box of original walls
@@ -120,7 +120,7 @@
 	const btnFetchScenes = veT`<button class="ve-btn ve-btn-xs ve-mr-2">Fetch</button>`
 		.vee.onn("click", async () => {
 			if (comp._state.ixDdbiDir == null) {
-				ui.notifications.warning(`Please select a dir first!`);
+				ui.notifications.warn(`Please select a dir first!`);
 				return;
 			}
 
@@ -143,27 +143,31 @@
 		});
 	comp._addHookBase("ddbiScenes", () => setValuesDdbiScenes(comp._state.ddbiScenes));
 
-	const getSearchFilename = url => {
+	const getUrlContentChunkId = url => {
 		return url.split("/")
 			.at(-1)
-			.split(".")[0]
-			.replace(/^\d+-/, "")
-			.toLowerCase()
+			.split(".")
+			.at(-2)
+			.replace(/[^a-z0-9]/g, "");
+	};
+
+	const getCleanContentChunkId = ccid => {
+		return ccid
 			.replace(/[^a-z0-9]/g, "");
 	};
 
 	const getAutoMatched_originalLink = async () => {
 		if (!comp._state.ddbiScenes.every(scene => scene._json)) return null;
 
-		const searchSrc = getSearchFilename(canvas.scene.background.src);
+		const searchCcid = getUrlContentChunkId(canvas.scene.firstLevel.background.src);
 
 		const ddbiScenesFilt = comp._state.ddbiScenes
 			.filter(scene => {
-				const originalLink = MiscUtil.get(scene, "_json", "flags", "ddb", "originalLink");
-				if (!originalLink?.trim()) return false;
+				const contentChunkId = MiscUtil.get(scene, "_json", "flags", "ddb", "contentChunkId");
+				if (!contentChunkId?.trim()) return false;
 
-				const searchLnk = getSearchFilename(originalLink.replace(/-player\./, "."));
-				return searchSrc === searchLnk;
+				const cleanCcid = getCleanContentChunkId(contentChunkId.replace(/-player\./, "."));
+				return searchCcid === cleanCcid;
 			});
 
 		if (!ddbiScenesFilt.length) return null;
@@ -184,13 +188,13 @@
 
 	const btnAutoMatchScene = veT`<button class="ve-btn ve-btn-xs">Auto Match</button>`
 		.vee.onn("click", async () => {
-			if (!comp._state.ddbiScenes.length) return ui.notifications.warning(`Please fetch some scenes first!`);
+			if (!comp._state.ddbiScenes.length) return ui.notifications.warn(`Please fetch some scenes first!`);
 
 			const matched = (await getAutoMatched_originalLink()) ??
 				// TODO(Future) add more matching methods?
 				null;
 
-			if (matched == null) return ui.notifications.warning(`Could not find matching scene!`);
+			if (matched == null) return ui.notifications.warn(`Could not find matching scene!`);
 			comp._state.ixDdbiScene = matched;
 		});
 
@@ -220,11 +224,11 @@
 
 	const btnSubmit = veT`<button class="ve-btn ve-btn-sm ve-btn-primary" title="SHIFT to Submit and Close">Submit</button>`
 		.vee.onn("click", async evt => {
-			if (comp._state.ixDdbiScene == null) return ui.notifications.warning(`Please select a scene first!`);
+			if (comp._state.ixDdbiScene == null) return ui.notifications.warn(`Please select a scene first!`);
 
 			const ddbiScene = comp._state.ddbiScenes[comp._state.ixDdbiScene];
 
-			if (!ddbiScene._json.walls?.length) return ui.notifications.warning(`Scene has no walls!`);
+			if (!ddbiScene._json.walls?.length) return ui.notifications.warn(`Scene has no walls!`);
 
 			let scale = 1;
 
@@ -235,7 +239,7 @@
 				}
 				case "imageSize": {
 					// (Assume same aspect ratio; ignore height component)
-					const {width: widthTarget, height: heightTarget} = await pGetImageDimensions(canvas.scene.background.src);
+					const {width: widthTarget, height: heightTarget} = await pGetImageDimensions(canvas.scene.firstLevel.background.src);
 					const {width: widthSource, height: heightSource} = ddbiScene._json;
 
 					const currentBgScale = canvas.scene.width / widthTarget;
@@ -246,7 +250,7 @@
 				}
 				case "grid": {
 					// (Assume same aspect ratio; ignore height component)
-					const {width: widthTarget, height: heightTarget} = await pGetImageDimensions(canvas.scene.background.src);
+					const {width: widthTarget, height: heightTarget} = await pGetImageDimensions(canvas.scene.firstLevel.background.src);
 
 					const currentBgScale = canvas.scene.width / widthTarget;
 

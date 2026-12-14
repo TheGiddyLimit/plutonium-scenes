@@ -11,16 +11,16 @@ class _RegionRootDataOptimizer extends EntityDataOptimizerSimpleBase {
 		"elevation": {
 			"bottom": null,
 			"top": null,
-			"topInclusive": false
+			"topInclusive": false,
 		},
 		"levels": [],
 		"restriction": {
 			"enabled": false,
 			"type": "move",
-			"priority": 0
+			"priority": 0,
 		},
 		"attachment": {
-			"token": null
+			"token": null,
 		},
 		"behaviors": [],
 		"visibility": 4,
@@ -29,10 +29,10 @@ class _RegionRootDataOptimizer extends EntityDataOptimizerSimpleBase {
 		"hidden": false,
 		"locked": false,
 		"ownership": {
-			"default": 0
+			"default": 0,
 		},
 		"flags": {},
-		"_shapeConstraints": null
+		"_shapeConstraints": null,
 	};
 }
 
@@ -49,7 +49,7 @@ class _RegionShapeDataOptimizer extends EntityDataOptimizerSimpleBase {
 		"curvature": "round",
 		"points": [],
 		"origin": null,
-		"offsets": []
+		"offsets": [],
 	};
 
 	_requiredKeyPaths = [
@@ -79,11 +79,11 @@ class _RegionBehaviorDataOptimizer extends EntityDataOptimizerSimpleBase {
 			"revealed": false,
 			"dialog": {
 				"revealed": null,
-				"unrevealed": null
+				"unrevealed": null,
 			},
 			"transition": {
 				"type": null,
-				"duration": 1500
+				"duration": 1500,
 			},
 			// endregion
 		},

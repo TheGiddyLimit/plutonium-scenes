@@ -69,12 +69,12 @@
 		const btnSubmit = veT`<button class="ve-btn ve-btn-primary ve-btn-sm">Submit</button>`
 			.vee.onn("click", async () => {
 				if (comp._state.idSceneSource == null || comp._state.idSceneTarget == null) {
-					ui.notifications.warning(`Please select two scenes!`);
+					ui.notifications.warn(`Please select two scenes!`);
 					return;
 				}
 
 				if (comp._state.idSceneSource === comp._state.idSceneTarget) {
-					ui.notifications.warning(`Source and target were the same scene!`);
+					ui.notifications.warn(`Source and target were the same scene!`);
 					return;
 				}
 
@@ -87,11 +87,11 @@
 				<label class="ve-flex-v-center ve-mb-2"><span class="ve-mr-2 ve-w-80p ve-text-right ve-bold">Source:</span>${selSceneSource}</label>
 				<label class="ve-flex-v-center"><span class="ve-mr-2 ve-w-80p ve-text-right ve-bold">Target:</span>${selSceneTarget}</label>
 			</div>
-			
+
 			<div class="ve-flex-v-center ve-mr-2">
 				${btnSwap}
 			</div>
-			
+
 			<div>
 				${btnSubmit}
 			</div>

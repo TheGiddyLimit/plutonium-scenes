@@ -33,7 +33,7 @@ export const buildTask = async () => {
 		download: `https://github.com/TheGiddyLimit/${MODULE_ID}/releases/download/v${packageJson.version}/${MODULE_ID}.zip`,
 		compatibility: {
 			minimum: "11",
-			verified: "12",
+			verified: "14",
 		},
 		url: "https://www.patreon.com/Giddy5e",
 		bugs: "https://discord.gg/nGvRCDs",
