@@ -317,6 +317,7 @@
 		},
 
 		"mapArray": {
+			"$comment": "Permit stub files, which are verification that the source does not require wall data.",
 			"type": "array",
 			"items": {"$ref": "#/$defs/map"},
 			"uniqueItems": true
